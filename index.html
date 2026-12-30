@@ -266,6 +266,22 @@ footer{padding:48px 0 60px;border-top:1px solid var(--line);margin-top:30px;text
 .method-challenges{margin:0 auto 16px;line-height:1.7}
 .method-stages{margin:0 auto 26px;line-height:1.7}
 .method-stages .stage-gap{display:block;height:.45rem}
+
+/* simulation */
+.sim-stack{display:grid;gap:24px;max-width:940px;margin:0 auto}
+.sim-clip .vid-wrap{background:#fff}
+.swatch{display:inline-block;width:20px;height:4px;border-radius:2px;vertical-align:middle;margin:0 5px 0 2px}
+.simbars{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:24px 26px;max-width:940px;margin:24px auto 0}
+.simbars .legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--ink-soft);margin-bottom:18px}
+.simbars .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.simrow{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.simrow .name b{display:block;font-size:16px;line-height:1.3}.simrow .name span{font-size:14px;color:var(--muted)}
+.simbar{display:flex;align-items:center;gap:10px;height:20px;margin:3px 0}
+.simbar i{display:block;flex:none;height:14px;border-radius:0 4px 4px 0}
+.simbar span{font-size:14px;line-height:1;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.simbar.top span{font-weight:800;color:var(--ink)}
+.c-base{background:#a3a9b8}.c-15{background:#8f98ea}.c-30{background:#2a37c9}
+@media(max-width:620px){.simrow{grid-template-columns:1fr;gap:6px}.simbars{padding:18px 16px}}
 </style>
 </head>
 <body>
@@ -280,6 +296,7 @@ footer{padding:48px 0 60px;border-top:1px solid var(--line);margin-top:30px;text
       <a href="#pipeline">Pipeline</a>
       <a href="#results">Results</a>
       <a href="#ablations">Ablations</a>
+      <a href="#simulation">Simulation</a>
     </div>
   </div>
 </nav>
@@ -719,6 +736,37 @@ footer{padding:48px 0 60px;border-top:1px solid var(--line);margin-top:30px;text
         <p>Both the residual scheduler and action scaling matter; an appropriate scale (0–0.15) keeps exploration stable and sample-efficient.</p>
         <img class="animated-result" src="static/figs/ablation_actions.png" data-gif="static/figs/ablation_actions_reveal.gif" alt="Action space ablation: scheduler and action scaling are both important."/>
       </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ===================== SIMULATION ===================== -->
+<section id="simulation">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Open Source</span><h2>OmniTacTune in Simulation</h2></div>
+    <p class="lead narrow" style="text-align:center;margin-bottom:26px">We also release a simulated version of the pipeline, with code, trained policies and demonstrations for two insertion tasks. In simulation, the tactile residual raises success by <span class="emph-orange">45 to 72 points</span> over the frozen base policy (residual limit 0.30).</p>
+    <div class="sim-stack">
+      <figure class="video-card sim-clip">
+        <div class="vid-wrap"><video src="static/videos/sim_peg_1.mp4" poster="static/posters/sim_peg_1.jpg" width="1428" height="656" style="height:auto" autoplay loop muted playsinline preload="metadata"></video></div>
+        <div class="vlabel"><div class="t">Peg Insertion (simulation)</div><div class="d">Same start pose, 1.5× speed. <span class="swatch" style="background:#f5c400"></span>object flow to follow &nbsp; <span class="swatch" style="background:#2a78d6"></span>path of the object</div></div>
+      </figure>
+      <figure class="video-card sim-clip">
+        <div class="vid-wrap"><video src="static/videos/sim_charger_1.mp4" poster="static/posters/sim_charger_1.jpg" width="1428" height="656" style="height:auto" autoplay loop muted playsinline preload="metadata"></video></div>
+        <div class="vlabel"><div class="t">Charger Insertion (simulation)</div><div class="d">Same start pose, 1.5× speed. The residual slides over the strip in contact until the prongs drop in.</div></div>
+      </figure>
+    </div>
+    <div class="simbars">
+      <div class="legend"><span><i class="c-base"></i>Base policy alone</span><span><i class="c-15"></i>+ residual, limit 0.15</span><span><i class="c-30"></i>+ residual, limit 0.30</span></div>
+      <div class="simrow"><div class="name"><b>Peg insertion</b><span>diffusion policy</span></div><div><div class="simbar"><i class="c-base" style="width:calc((100% - 64px)*0.196)"></i><span>19.6%</span></div><div class="simbar"><i class="c-15" style="width:calc((100% - 64px)*0.807)"></i><span>80.7%</span></div><div class="simbar top"><i class="c-30" style="width:calc((100% - 64px)*0.914)"></i><span>91.4%</span></div></div></div>
+      <div class="simrow"><div class="name"><b>Charger insertion</b><span>flow policy</span></div><div><div class="simbar"><i class="c-base" style="width:calc((100% - 64px)*0.400)"></i><span>40.0%</span></div><div class="simbar"><i class="c-15" style="width:calc((100% - 64px)*0.758)"></i><span>75.8%</span></div><div class="simbar top"><i class="c-30" style="width:calc((100% - 64px)*0.852)"></i><span>85.2%</span></div></div></div>
+      <div class="simrow"><div class="name"><b>Charger insertion</b><span>&pi;<sub>0.5</sub></span></div><div><div class="simbar"><i class="c-base" style="width:calc((100% - 64px)*0.290)"></i><span>29.0%</span></div><div class="simbar"><i class="c-15" style="width:calc((100% - 64px)*0.768)"></i><span>76.8%</span></div><div class="simbar top"><i class="c-30" style="width:calc((100% - 64px)*0.830)"></i><span>83.0%</span></div></div></div>
+    </div>
+    <p class="narrow" style="text-align:center;font-size:14.5px;color:var(--muted);margin-top:14px">Success rate in simulation on unseen start poses, after 150k environment steps (about 2 hours of interaction at 20 Hz).</p>
+    <div class="links">
+      <a class="btn" href="sim/"><span class="dot"></span>More simulation results</a>
+      <a class="btn" href="https://github.com/ColinYu1/omnitactune-sim" target="_blank" rel="noopener"><span class="dot"></span>Code (in sim)</a>
     </div>
   </div>
 </section>

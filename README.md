@@ -10,6 +10,7 @@ Static academic project page (no build step). Open `index.html` in a browser, or
 
 ## Structure
 - `index.html` — the page.
+- `sim/index.html` — simulation demos and results (`/sim/`), uses the `sim_*` videos and posters in `static/`.
 - `static/paper.pdf` — compiled paper (linked by the "Paper" button).
 - `static/videos/` + `static/posters/` — web-optimized MP4 demos and poster frames.
 - `static/figs/` — paper figures, the four ablation charts, and `insight.svg`.
